@@ -8,7 +8,7 @@ import hmac
 import os
 import sys
 
-from . import config, manifest, photos
+from . import config, importer, manifest, photos
 from .ports import PublisherError
 
 MAX_CHARS = 3000
@@ -258,6 +258,27 @@ LIPOST_PUBLORA_BASE_URL (plain http allowed only on loopback).
 Exit codes: 0 success, 1 runtime/API failure, 2 usage or validation error."""
 
 
+def cmd_import(args, env):
+    sections, missing = importer.read_export(args.export)
+    path = importer.profile_path(env)
+    importer.write_private_json(path, sections)
+    out(f"Imported LinkedIn export into {path} (private, mode 600)")
+    for name in importer.KNOWN_FILES:
+        key = importer.section_name(name)
+        if key not in sections:
+            continue
+        rows = sections[key]
+        if key == "shares":
+            span = importer.post_date_range(rows)
+            suffix = f" ({span[0]} to {span[1]})" if span else ""
+            out(f"Posts: {len(rows)}{suffix}")
+        else:
+            out(f"{key.replace('_', ' ').capitalize()}: {len(rows)}")
+    if missing:
+        out(f"Not in export: {', '.join(missing)}")
+    return 0
+
+
 def build_parser():
     fmt = argparse.RawDescriptionHelpFormatter
     parser = argparse.ArgumentParser(
@@ -317,6 +338,19 @@ def build_parser():
                        description="Delete DRAFT_ID remotely and locally. Refuses non-drafts.")
     p.add_argument("draft_id")
     p.set_defaults(func=cmd_delete)
+    p = sub.add_parser("import", help="read your own LinkedIn data export",
+                       description="Read your own LinkedIn data export (LinkedIn: Me > Settings "
+                                   "& Privacy > Data privacy > Get a copy of your data; ask for "
+                                   "the complete archive) from its .zip or extracted folder into "
+                                   "a private profile.json under $XDG_DATA_HOME/lipost (default "
+                                   "~/.local/share/lipost). Only profile, positions, education, "
+                                   "skills, posts (Shares.csv), certifications, projects, honors, "
+                                   "languages, courses and received recommendations are read; "
+                                   "messages, connections and every other file are never opened, "
+                                   "and private columns (address, birth date, emails, phones) "
+                                   "are dropped. The export itself is never modified.")
+    p.add_argument("export", help="path to the export .zip or its extracted folder")
+    p.set_defaults(func=cmd_import)
     return parser
 
 
@@ -325,7 +359,7 @@ def main(argv=None, env=None):
     args = build_parser().parse_args(argv)
     try:
         return args.func(args, env)
-    except (UsageError, config.ConfigError) as exc:
+    except (UsageError, config.ConfigError, importer.ExportError) as exc:
         err(exc)
         return 2
     except (PublisherError, photos.PhotoError) as exc:

@@ -85,6 +85,23 @@ lipost status <draft_id>
 | `publish DRAFT_ID --confirm TOKEN` | Publishes only if the token matches the local manifest and the remote draft still has the approved text, the approved target account, the approved number of images and status `draft`. Otherwise publishes nothing. |
 | `status DRAFT_ID` | Shows remote status, platforms, character and media counts, and whether a local manifest exists. |
 | `delete DRAFT_ID` | Deletes a draft remotely and its local manifest. Refuses anything that is not a draft. |
+| `import EXPORT` | Reads your own LinkedIn data export (`.zip` or extracted folder) into a private `$XDG_DATA_HOME/lipost/profile.json` (default `~/.local/share`, mode 600). Reads only profile, positions, education, skills, posts (`Shares.csv`), certifications, projects, honors, languages, courses and received recommendations; never opens messages, connections or any other file; drops address, birth date, emails and phones. Prints counts, the post date range and the files the export lacked. |
+
+## Reading your own LinkedIn data
+
+LinkedIn offers no API to read a personal profile or its posts: `r_member_social`
+is closed to new apps, and the DMA portability API serves only EU/EEA and Swiss
+members. lipost therefore never scrapes LinkedIn or drives a logged-in browser.
+Its sources are:
+
+- **Your data export.** LinkedIn: Me → Settings & Privacy → Data privacy → Get a
+  copy of your data. Ask for the complete archive (it can take up to 24 hours),
+  then run `lipost import ~/Downloads/Basic_LinkedInDataExport_*.zip`.
+- **Your profile as PDF.** Profile → More → Save to PDF. The profile skill can
+  read it directly.
+- **Public job listings**, read without logging in (for example with the
+  Agent Reach `linkedin jobs` channel), to see which skills and keywords the
+  roles you want ask for.
 
 Every command has `--help`.
 
