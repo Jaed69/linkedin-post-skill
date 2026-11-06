@@ -11,16 +11,19 @@ Run from the checkout with `bin/lipost`, or `python3 -m lipost`.
 
 ## Install with Claude Code
 
-The repository has two parts: the `lipost` CLI and a Claude Code skill
-(`skill/SKILL.md`) that drives it end to end: picking and cleaning photos,
-interviewing you, drafting in your voice, previewing, and publishing after you
-approve.
+The repository has the `lipost` CLI and three Claude Code skills that drive it:
+
+| Skill | What it does |
+|-------|--------------|
+| `skills/lipost` | Photos and experience to a published post: picks and cleans photos, interviews you, drafts in your voice, previews, publishes after you approve. |
+| `skills/lipost-profile` | Audits your LinkedIn profile against your goal and against public job listings, and rewrites it in your voice. You apply the changes in LinkedIn. |
+| `skills/lipost-review` | Reads your past posts and proposes what to add to your voice profile, so future posts sound more like you. |
 
 ```sh
 git clone https://github.com/Jaed69/linkedin-post-skill.git
 cd linkedin-post-skill
 ln -s "$PWD/bin/lipost" ~/.local/bin/lipost        # CLI on PATH
-ln -s "$PWD/skill" ~/.claude/skills/lipost         # the skill
+for s in lipost lipost-profile lipost-review; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done
 mkdir -p ~/.claude/hooks && cp hooks/lipost-publish-gate.sh ~/.claude/hooks/
 ```
 

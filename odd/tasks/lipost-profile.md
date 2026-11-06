@@ -27,9 +27,9 @@ Branch: feat/profile · Delivery: ask-on-risk · Test runner: `python3 -m unitte
 
 | ID | Specs | Route | Status | Evidence |
 |----|-------|-------|--------|----------|
-| T1 | S3 S6 | inline (no writer reason: one unit, skills depend on its output) | pending | |
-| T2 | S2 S4 S6 | inline | pending | |
-| T3 | S5 S6 | inline | pending | |
+| T1 | S3 S6 | inline (no writer reason: one unit, skills depend on its output) | done | d2d8daa; RED 9/11 failing, GREEN 11/11, suite 46/46 |
+| T2 | S2 S4 S6 | inline | done | this commit; skills moved to skills/, symlinks repointed |
+| T3 | S5 S6 | inline | done | this commit |
 | T4 | A1 | inline | blocked: waiting for the user's export (up to 24 h) | |
 
 ## Log
@@ -37,3 +37,4 @@ Branch: feat/profile · Delivery: ask-on-risk · Test runner: `python3 -m unitte
 - L1 (2026-11-05, user): "AHora con todos los skil y de mas que tenemso , podemos armar, otro repo, o quiza en el emismo, que nos pemrita, leer, nuestro perfil de linkedin,ver la psublicacion mejraos nuestro perfil y de mas, asi que este de acuado con lo que hacermoes, bsucas mas refereifa en intebrte"
 - L2 (2026-11-05): research. LinkedIn's `r_member_social` is closed; there is no official API for personal post analytics; the DMA portability API covers only EU/EEA and Swiss members (user is in Peru). The legitimate source is the user's own data export. Agent Reach's LinkedIn channel only does `jobs` and `read` of public listings; its login mode drives the user's logged-in browser, which the plan rules out. User asked "y porque no usar el agent reach que tenias?"; answered with its real scope and proposed it for public job listings only.
 - L3 (2026-11-05, user): "sí, arráncalo en el mismo repo"
+- L4 (2026-11-05): T1-T3 done. Next: T4 needs the user's real export to confirm the CSV column names (A1).
