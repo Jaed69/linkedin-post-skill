@@ -1,6 +1,6 @@
 ---
 name: lipost
-description: Prepare and publish a LinkedIn post for the user end to end - pick and clean photos, interview, draft in the user's voice, preview, then publish through the lipost CLI with explicit approval. Use when the user wants to write, prepare or publish a LinkedIn post, or hands over photos or an experience (event, hackathon, project, course, job news) to turn into one.
+description: Prepare and publish a LinkedIn post for the user end to end - pick and clean photos, interview, draft in the user's voice, preview, then publish through the lipost CLI with explicit approval. Use when the user wants to write, prepare or publish a LinkedIn post, or hands over photos or an experience (event, hackathon, project, course, job news) to turn into one, or asks to write the post for the topic they marked in their "Temas LinkedIn" doc.
 ---
 
 # lipost: LinkedIn post from raw material to published
@@ -13,12 +13,14 @@ You draft and prepare. The user decides what goes out. Publishing is irreversibl
 | Path | Holds |
 |------|-------|
 | `~/.config/lipost/voice.md` | The user's voice profile. Read before drafting; update it after each published post. |
+| `~/.config/lipost/playbook.md` | What works for the reference creators the user chose (formats, cadence, lessons). Read before drafting; never copy their posts. |
+| Google Doc "Temas LinkedIn" | Topic lists a scheduled routine adds every Monday, Wednesday and Friday. The user marks the chosen topic with `ELEGIDO`. |
 | `~/.config/lipost/env` | `PUBLORA_API_KEY`, `LIPOST_PLATFORM_ID`. Mode 600. Never read, print or ask for the key; ask the user to write it themselves. |
 | `~/lipost/<slug>/` | Working folder per post: cleaned photos, `post.txt`, sources. |
 
 ## Workflow
 
-1. **Intake.** Ask for the photos folder, the experience in the user's own words, and any source documents (event brief, rubric, schedule, links). Read every document; facts come from them, never from you.
+1. **Intake.** When the user asks for the chosen topic, find the Google Doc "Temas LinkedIn" with the Google Drive connector, read it, and take the topic marked `ELEGIDO` in the newest list, with any note the user wrote next to it. Open its source link and read it; the source is a document like any other. If no topic or more than one is marked, ask which one. Then ask for the photos folder, the experience in the user's own words, and any source documents (event brief, rubric, schedule, links). Read every document; facts come from them, never from you.
 2. **Photos.**
    - `lipost photos <src> --out ~/lipost/<slug>/photos --sheet ~/lipost/<slug>/sheet.jpg`, then look at the sheet.
    - Suggest at most 4 photos with one line each: people and faces first, then the venue or brand, then the work.
